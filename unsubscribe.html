@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Unsubscribe · New Castle Skate Park</title>
+<style>
+  body { margin: 0; background: #e9e6df; color: #1d1d1b; font: 17px/1.55 -apple-system, Helvetica, Arial, sans-serif; }
+  .box { max-width: 520px; margin: 12vh auto; background: #fff; border-radius: 10px; padding: 32px 30px; box-shadow: 0 6px 18px #0002; }
+  h1 { margin: 0 0 12px; font-size: 26px; }
+  input { width: 100%; box-sizing: border-box; font: inherit; padding: 11px 12px; border: 1px solid #ccc; border-radius: 6px; margin: 8px 0 16px; }
+  button { background: #f26a1b; color: #fff; border: 0; border-radius: 22px; padding: 12px 24px; font: 600 16px inherit; cursor: pointer; }
+  button:disabled { opacity: .6; }
+  .muted { color: #5b5852; font-size: 15px; }
+  a { color: #1f7a7a; }
+  #done { display: none; }
+</style>
+</head>
+<body>
+<div class="box">
+  <div id="ask">
+    <h1>Unsubscribe</h1>
+    <p>Stop getting New Castle Skate Park emails at:</p>
+    <input id="em" type="email" placeholder="you@example.com" autocomplete="email">
+    <button id="go">Unsubscribe</button>
+    <p class="muted" style="margin-top:18px">Changed your mind? You can always sign up again at <a href="/">newcastleskatepark.org</a>.</p>
+  </div>
+  <div id="done">
+    <h1>You're unsubscribed</h1>
+    <p>We won't email <b id="who"></b> again. It can take up to a day to take effect.</p>
+    <p class="muted">Thanks for your support. <a href="/">Back to the site</a></p>
+  </div>
+</div>
+<script>
+// Hidden Google Form owned by info@ (created by SkatePark/email/skatemail.py setup-unsub).
+const UNSUB = { action: "https://docs.google.com/forms/d/e/1FAIpQLSe3SiYPUnQbFE0KrnDRbwWZL7FFlY730grNZB-jvb6_41ecOA/formResponse", email: "entry.876586163", token: "entry.1061492447" };
+const q = new URLSearchParams(location.search);
+const em = document.getElementById("em");
+em.value = q.get("e") || "";
+document.getElementById("go").addEventListener("click", async () => {
+  const email = em.value.trim();
+  if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(email)) { alert("Please enter your email address."); return; }
+  const b = document.getElementById("go"); b.disabled = true; b.textContent = "Working…";
+  if (UNSUB.action) {
+    const data = new URLSearchParams();
+    data.append(UNSUB.email, email);
+    if (q.get("t")) data.append(UNSUB.token, q.get("t"));
+    try { await fetch(UNSUB.action, { method: "POST", mode: "no-cors", body: data }); } catch (e) {}
+  } else {
+    location.href = "mailto:info@newcastleskatepark.org?subject=unsubscribe&body=" + encodeURIComponent("Please unsubscribe " + email);
+  }
+  document.getElementById("who").textContent = email;
+  document.getElementById("ask").style.display = "none";
+  document.getElementById("done").style.display = "block";
+});
+</script>
+</body>
+</html>
