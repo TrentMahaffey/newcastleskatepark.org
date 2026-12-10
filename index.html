@@ -46,6 +46,17 @@ header.hero p { font-size: clamp(19px, 2.4vw, 24px); max-width: 40ch; margin: 0 
 .stamp { position: absolute; right: 14px; top: 66px; font-size: 12px; background: #000a;
   padding: 3px 9px; border-radius: 4px; }
 
+.goal { background: var(--ink); color: #fff; padding: 56px 0; }
+.goal h2 { color: #fff; }
+.goal .row { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin: 6px 0 16px; }
+.goal .count { font-family: "Marker"; font-size: 64px; color: var(--orange); line-height: 1; }
+.goal .of { font-size: 20px; color: #ddd; }
+.bar { position: relative; height: 34px; background: #ffffff1f; border-radius: 18px; overflow: hidden; }
+.bar .fill { height: 100%; width: 0; background: var(--orange); border-radius: 18px; transition: width 1.2s ease; min-width: 34px; }
+.ticks { position: relative; height: 26px; font-size: 14px; color: #bbb; margin-top: 6px; }
+.ticks span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+.ticks span:first-child { transform: none; } .ticks span:last-child { transform: translateX(-100%); }
+.goal p { color: #ddd; max-width: 720px; }
 section { padding: 72px 0; }
 section:nth-of-type(even) { background: #f6f4ef; }
 .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 34px; align-items: center; }
@@ -109,7 +120,7 @@ footer a { color: #ddd; }
   <a href="#idea">The idea</a>
   <a href="#how">How it happens</a>
   <a href="#faq">FAQ</a>
-  <a class="cta" href="#signup">I'm in</a>
+  <a href="#goal">Goal</a> <a class="cta" href="#signup">I'm in</a>
 </div></nav>
 
 <header class="hero">
@@ -122,6 +133,15 @@ footer a { color: #ddd; }
     <a class="btn ghost" href="#idea">See the idea</a>
   </div>
 </header>
+
+<section class="goal" id="goal"><div class="wrap">
+  <h2>Goal: 100 supporters</h2>
+  <div class="row"><span class="count" id="g-count">3</span><span class="of">of 100 neighbors signed on so far</span></div>
+  <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="g-bar"><div class="fill" id="g-fill"></div></div>
+  <div class="ticks"><span style="left:0">0</span><span style="left:25%">25</span><span style="left:50%">50</span><span style="left:75%">75</span><span style="left:100%">100</span></div>
+  <p>At 100 names we take this to Town Council and ask the Town to partner on a GOCO grant. Every skater, parent, grandparent and neighbor counts.</p>
+  <a class="btn" href="#signup">Add my name (30 sec)</a>
+</div></section>
 
 <section id="today"><div class="wrap">
   <h2>Why now</h2>
@@ -237,6 +257,15 @@ footer a { color: #ddd; }
 
 <script>
 /* Google Form wiring (SkatePark/SIGNUP_FORM.md). Form owned by info@newcastleskatepark.org. */
+
+// Supporter goal. Update SUPPORTERS by hand from the Google Sheet (info@) as signups come in.
+const GOAL = 100, SUPPORTERS = 3;   // 12/10: Trent, Tavian, Molly
+function showGoal(n) {
+  document.getElementById("g-count").textContent = n;
+  document.getElementById("g-bar").setAttribute("aria-valuenow", n);
+  document.getElementById("g-fill").style.width = Math.min(100, n / GOAL * 100) + "%";
+}
+setTimeout(() => showGoal(SUPPORTERS), 300);
 const FORM = {
   action: "https://docs.google.com/forms/d/e/1FAIpQLSekpLIvhs-DUdrp2QbkV_M6yuPdeeaFAG5Jk1E66AuYq4_lUA/formResponse",
   entry: { name: "entry.293859256", email: "entry.115514137", zip: "entry.1735914125", role: "entry.438965285",
@@ -261,6 +290,7 @@ f.addEventListener("submit", async e => {
   btn.disabled = true; btn.textContent = "Sending…";
   try { await fetch(FORM.action, { method: "POST", mode: "no-cors", body: data }); } catch (err) {}
   btn.style.display = "none"; document.getElementById("thanks").style.display = "block";
+  showGoal(SUPPORTERS + 1);   // count this visitor right away
 });
 </script>
 
