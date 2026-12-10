@@ -59,6 +59,8 @@ header.hero p { font-size: clamp(19px, 2.4vw, 24px); max-width: 40ch; margin: 0 
 .goal p { color: #ddd; max-width: 720px; }
 section { padding: 72px 0; }
 section:nth-of-type(even) { background: #f6f4ef; }
+.gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 34px; }
+@media (max-width: 800px) { .gallery { grid-template-columns: 1fr; } }
 .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 34px; align-items: center; }
 @media (max-width: 800px) { .grid2 { grid-template-columns: 1fr; } .btn.ghost { margin: 12px 0 0; } }
 figure { margin: 0; }
@@ -120,7 +122,7 @@ footer a { color: #ddd; }
   <a href="#idea">The idea</a>
   <a href="#how">How it happens</a>
   <a href="#faq">FAQ</a>
-  <a href="#goal">Goal</a> <a class="cta" href="#signup">I'm in</a>
+  <a href="#goal">Goal</a> <a href="https://www.instagram.com/newcastleskatepark/" target="_blank" rel="noopener">Instagram</a> <a class="cta" href="#signup">I'm in</a>
 </div></nav>
 
 <header class="hero">
@@ -193,6 +195,14 @@ footer a { color: #ddd; }
       </div>
     </div>
   </div>
+  <h3 style="margin-top:46px">Up close</h3>
+  <div class="gallery">
+    <figure><img src="img/cu_bowl.jpg" loading="lazy" alt="Concept of a deep concrete bowl with pool coping and tile, mountains behind"><figcaption>A real bowl: deep transitions, pool coping and tile.</figcaption></figure>
+    <figure><img src="img/cu_snake.jpg" loading="lazy" alt="Concept of a curving concrete snake run along the edge of the park"><figcaption>A snake run of linked banked turns along the top of the bank.</figcaption></figure>
+    <figure><img src="img/cu_beginner.jpg" loading="lazy" alt="Concept of a beginner area with mini ramps, a low ledge and pump bumps"><figcaption>A beginner area sized for little kids and first-timers.</figcaption></figure>
+    <figure><img src="img/cu_street.jpg" loading="lazy" alt="Concept of the lit street plaza at dusk with ledges, stairs and a handrail"><figcaption>The street plaza after dark, with lights for winter evenings.</figcaption></figure>
+  </div>
+  <p style="font-size:14px;color:var(--muted);margin-top:10px">All AI concept illustrations, not designs.</p>
   <p class="note" style="margin-top:30px"><b>These pictures are a starting point, not a plan.</b> A professional skatepark designer would run public design sessions, and the people who ride the park get the biggest say in what's built.</p>
 </div></section>
 
@@ -307,7 +317,7 @@ f.addEventListener("submit", async e => {
 <footer><div class="wrap">
   A community effort to improve New Castle's skate park. Not affiliated with or endorsed by the Town of New Castle.
   Concept images are AI illustrations to start a conversation, not designs.<br>
-  Contact: <a href="mailto:info@newcastleskatepark.org">info@newcastleskatepark.org</a>
+  Contact: <a href="mailto:info@newcastleskatepark.org">info@newcastleskatepark.org</a> · Instagram: <a href="https://www.instagram.com/newcastleskatepark/" target="_blank" rel="noopener">@newcastleskatepark</a>
 </div></footer>
 
 </body>
