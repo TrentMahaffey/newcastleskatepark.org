@@ -136,7 +136,7 @@ footer a { color: #ddd; }
 
 <section class="goal" id="goal"><div class="wrap">
   <h2>Goal: 100 supporters</h2>
-  <div class="row"><span class="count" id="g-count">3</span><span class="of">of 100 neighbors signed on so far</span></div>
+  <div class="row"><span class="count" id="g-count">4</span><span class="of">of 100 neighbors signed on so far</span></div>
   <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="g-bar"><div class="fill" id="g-fill"></div></div>
   <div class="ticks"><span style="left:0">0</span><span style="left:25%">25</span><span style="left:50%">50</span><span style="left:75%">75</span><span style="left:100%">100</span></div>
   <p>At 100 names we take this to Town Council and ask the Town to partner on a GOCO grant. Every skater, parent, grandparent and neighbor counts.</p>
@@ -259,7 +259,7 @@ footer a { color: #ddd; }
 /* Google Form wiring (SkatePark/SIGNUP_FORM.md). Form owned by info@newcastleskatepark.org. */
 
 // Supporter goal. Update SUPPORTERS by hand from the Google Sheet (info@) as signups come in.
-const GOAL = 100, SUPPORTERS = 3;   // 12/10: Trent, Tavian, Molly
+const GOAL = 100, SUPPORTERS = 4;   // 12/10: Trent, Tavian, Molly (offline) + Jack (form)
 function showGoal(n) {
   document.getElementById("g-count").textContent = n;
   document.getElementById("g-bar").setAttribute("aria-valuenow", n);
