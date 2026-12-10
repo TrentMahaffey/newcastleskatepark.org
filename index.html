@@ -260,14 +260,21 @@ footer a { color: #ddd; }
 <script>
 /* Google Form wiring (SkatePark/SIGNUP_FORM.md). Form owned by info@newcastleskatepark.org. */
 
-// Supporter goal. Update SUPPORTERS by hand from the Google Sheet (info@) as signups come in.
+// Supporter goal. SUPPORTERS is only the fallback if the live Sheet count below can't be read.
 const GOAL = 100, SUPPORTERS = 4;   // 12/10: Trent, Tavian, Molly (offline) + Jack (form)
 function showGoal(n) {
   document.getElementById("g-count").textContent = n;
   document.getElementById("g-bar").setAttribute("aria-valuenow", n);
   document.getElementById("g-fill").style.width = Math.min(100, n / GOAL * 100) + "%";
 }
+// Live count: the "count" tab of the info@ Sheet, published as CSV (one cell: =COUNTA of the Name column). Only the number is public.
+const COUNT_CSV = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSo_V9qQumc2NL3Wgl4j0_ceXXGbVbNh47_-khicjPEw1HbE_R6AllbrLTPby_Dki2Y6ZnTpdfUPOFd/pub?gid=440947829&single=true&output=csv";
+let liveCount = SUPPORTERS;
 setTimeout(() => showGoal(SUPPORTERS), 300);
+fetch(COUNT_CSV + "&t=" + Date.now()).then(r => r.text()).then(t => {
+  const n = parseInt(t.trim().split(/[\r\n,]/)[0], 10);
+  if (n > 0 && n < 100000) { liveCount = n; showGoal(n); }
+}).catch(() => {});
 const FORM = {
   action: "https://docs.google.com/forms/d/e/1FAIpQLSekpLIvhs-DUdrp2QbkV_M6yuPdeeaFAG5Jk1E66AuYq4_lUA/formResponse",
   entry: { name: "entry.293859256", email: "entry.115514137", zip: "entry.1735914125", role: "entry.438965285",
@@ -293,7 +300,7 @@ f.addEventListener("submit", async e => {
   btn.disabled = true; btn.textContent = "Sending…";
   try { await fetch(FORM.action, { method: "POST", mode: "no-cors", body: data }); } catch (err) {}
   btn.style.display = "none"; document.getElementById("thanks").style.display = "block";
-  showGoal(SUPPORTERS + 1);   // count this visitor right away
+  showGoal(liveCount + 1);   // count this visitor right away (the Sheet catches up in a few minutes)
 });
 </script>
 
