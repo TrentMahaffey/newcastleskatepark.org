@@ -248,6 +248,8 @@ footer a { color: #ddd; }
       <label><input type="radio" name="age" value="13-17">13–17</label>
       <label><input type="radio" name="age" value="18+">18+</label>
     </div>
+    <label for="f-want">What would you want in a new park? (optional)</label>
+    <textarea id="f-want" rows="3" maxlength="1000" placeholder="Deeper bowl, Euro gap, beginner area, lights, shade…"></textarea>
     <input class="hp" type="text" id="f-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
     <button class="btn" type="submit">Add my name</button>
     <div id="thanks">Thanks! You're on the list.</div>
@@ -269,7 +271,7 @@ setTimeout(() => showGoal(SUPPORTERS), 300);
 const FORM = {
   action: "https://docs.google.com/forms/d/e/1FAIpQLSekpLIvhs-DUdrp2QbkV_M6yuPdeeaFAG5Jk1E66AuYq4_lUA/formResponse",
   entry: { name: "entry.293859256", email: "entry.115514137", zip: "entry.1735914125", role: "entry.438965285",
-           age: "entry.963987388" }
+           age: "entry.963987388", want: "entry.580781673" }
 };
 const f = document.getElementById("signupForm");
 f.addEventListener("submit", async e => {
@@ -285,6 +287,7 @@ f.addEventListener("submit", async e => {
   put("name", v("f-name"));
   put("email", v("f-email"));
   put("zip", v("f-zip")); put("role", picks("role")); put("age", age);
+  put("want", v("f-want") || "—");   // required on the Google Form; blank → "—"
   const btn = f.querySelector("button");
   if (!FORM.action) { alert("Preview: the signup isn't connected yet."); return; }
   btn.disabled = true; btn.textContent = "Sending…";
