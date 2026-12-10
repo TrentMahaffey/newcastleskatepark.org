@@ -81,6 +81,19 @@ details p { margin: 10px 0 0; }
 
 #signup { background: var(--ink); color: #fff; text-align: center; }
 #signup h2::after { background: var(--orange); }
+#signup form { max-width: 620px; margin: 0 auto; text-align: left; background: #2a2a27; padding: 26px; border-radius: 10px; }
+#signup label { display: block; font-size: 15px; color: #ccc; margin: 14px 0 6px; }
+#signup input[type=text], #signup input[type=email], #signup textarea { width: 100%; padding: 11px 12px; border-radius: 6px;
+  border: 1px solid #555; background: #1d1d1b; color: #fff; font: inherit; }
+#signup .row { display: grid; grid-template-columns: 2fr 1fr; gap: 12px; }
+#signup .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+#signup .chips label { margin: 0; display: inline-flex; align-items: center; gap: 6px; background: #1d1d1b;
+  border: 1px solid #555; padding: 6px 12px; border-radius: 20px; color: #eee; cursor: pointer; }
+#signup .chips input { accent-color: var(--orange); }
+#signup .fine { font-size: 13px; color: #999; margin-top: 14px; }
+#signup button.btn { border: 0; cursor: pointer; margin-top: 20px; }
+#signup .hp { position: absolute; left: -9999px; }
+#thanks { display: none; font-family: "Marker"; font-size: 28px; color: var(--orange); margin-top: 10px; }
 #signup p { max-width: 46ch; margin: 0 auto 26px; color: #ddd; }
 .draft { display: inline-block; margin-top: 16px; font-size: 14px; color: #f6c08f; }
 
@@ -168,7 +181,7 @@ footer a { color: #ddd; }
   <h2>How you can help</h2>
   <div class="help">
     <div><h3>Sign up</h3><p>Every name counts. Council and GOCO both want proof the community wants this.</p><a href="#signup">Add your name →</a></div>
-    <div><h3>Tell us what you want</h3><p>Bowl, street, beginner area, lights, shade? The short survey shapes the design.</p></div>
+    <div><h3>Tell us what you want</h3><p>Bowl, street, beginner area, lights, shade? Email <a href="mailto:info@newcastleskatepark.org">info@newcastleskatepark.org</a> with your ideas.</p></div>
     <div><h3>Show up</h3><p>When this goes to Town Council, a room full of skaters and parents makes the difference.</p></div>
     <div><h3>Spread the word</h3><p>Share this page with anyone who skates, rides BMX or scooters, or has a kid who does.</p></div>
   </div>
@@ -186,13 +199,65 @@ footer a { color: #ddd; }
 <section id="signup"><div class="wrap">
   <h2>I'm in</h2>
   <p>Add your name to show you want a better skate park in New Castle. We'll send occasional updates and let you know when it's time to show up.</p>
-  <a class="btn" href="#signup" onclick="alert('Signup form coming soon.'); return false;">Add my name</a>
-  <div class="draft">Preview: the signup form isn't connected yet.</div>
+  <form id="signupForm">
+    <div class="row">
+      <div><label for="f-name">Name *</label><input id="f-name" name="name" type="text" required autocomplete="name"></div>
+      <div><label for="f-zip">ZIP *</label><input id="f-zip" name="zip" type="text" inputmode="numeric" maxlength="10" required autocomplete="postal-code"></div>
+    </div>
+    <div id="emailBox"><label for="f-email">Email * <span style="color:#999">(under 13? use a parent's email)</span></label><input id="f-email" name="email" type="email" required autocomplete="email"></div>
+    <label>I'm a… *</label>
+    <div class="chips" data-group="role">
+      <label><input type="checkbox" value="Skater">Skater</label>
+      <label><input type="checkbox" value="BMX">BMX</label>
+      <label><input type="checkbox" value="Scooter">Scooter</label>
+      <label><input type="checkbox" value="Parent/Supporter">Parent / supporter</label>
+    </div>
+    <label>Age *</label>
+    <div class="chips" data-group="age">
+      <label><input type="radio" name="age" value="Under 13">Under 13</label>
+      <label><input type="radio" name="age" value="13-17">13–17</label>
+      <label><input type="radio" name="age" value="18+">18+</label>
+    </div>
+    <input class="hp" type="text" id="f-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="btn" type="submit">Add my name</button>
+    <div id="thanks">Thanks! You're on the list.</div>
+    <p class="fine">We only use your info for skate park updates and to show support to the Town. We never sell or share it.</p>
+  </form>
 </div></section>
+
+<script>
+/* Google Form wiring (SkatePark/SIGNUP_FORM.md). Form owned by info@newcastleskatepark.org. */
+const FORM = {
+  action: "https://docs.google.com/forms/d/e/1FAIpQLSekpLIvhs-DUdrp2QbkV_M6yuPdeeaFAG5Jk1E66AuYq4_lUA/formResponse",
+  entry: { name: "entry.293859256", email: "entry.115514137", zip: "entry.1735914125", role: "entry.438965285",
+           age: "entry.963987388" }
+};
+const f = document.getElementById("signupForm");
+f.addEventListener("submit", async e => {
+  e.preventDefault();
+  if (document.getElementById("f-hp").value) return;           // bot trap
+  const v = id => document.getElementById(id).value.trim();
+  const picks = g => [...f.querySelectorAll(`[data-group=${g}] input:checked`)].map(i => i.value);
+  const age = picks("age")[0] || "";
+  if (!picks("role").length) { alert("Please pick at least one in \"I'm a…\"."); return; }
+  if (!age) { alert("Please pick an age range."); return; }
+  const data = new URLSearchParams();
+  const put = (k, val) => { if (FORM.entry[k] && val) [].concat(val).forEach(x => data.append(FORM.entry[k], x)); };
+  put("name", v("f-name"));
+  put("email", v("f-email"));
+  put("zip", v("f-zip")); put("role", picks("role")); put("age", age);
+  const btn = f.querySelector("button");
+  if (!FORM.action) { alert("Preview: the signup isn't connected yet."); return; }
+  btn.disabled = true; btn.textContent = "Sending…";
+  try { await fetch(FORM.action, { method: "POST", mode: "no-cors", body: data }); } catch (err) {}
+  btn.style.display = "none"; document.getElementById("thanks").style.display = "block";
+});
+</script>
 
 <footer><div class="wrap">
   A community effort to improve New Castle's skate park. Not affiliated with or endorsed by the Town of New Castle.
-  Concept images are AI illustrations to start a conversation, not designs.
+  Concept images are AI illustrations to start a conversation, not designs.<br>
+  Contact: <a href="mailto:info@newcastleskatepark.org">info@newcastleskatepark.org</a>
 </div></footer>
 
 </body>
