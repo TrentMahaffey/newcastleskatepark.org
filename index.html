@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A Better Skate Park for New Castle</title>
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="New Castle's skate park is 25 years old and 9,700 sq ft. A community effort to build a bigger, better one.">
 <style>
 @font-face { font-family: "Marker"; src: url(fonts/PermanentMarker-Regular.ttf); font-display: swap; }
@@ -28,7 +30,7 @@ h2::after { content: ""; position: absolute; left: -4px; right: -10px; bottom: -
 nav { position: sticky; top: 0; z-index: 10; background: var(--ink); }
 nav .wrap { display: flex; gap: 20px; align-items: center; height: 54px; overflow-x: auto; }
 nav a { color: #fff; text-decoration: none; font-size: 15px; white-space: nowrap; }
-nav .brand { font-family: "Marker"; font-size: 19px; margin-right: auto; }
+nav .brand { font-family: "Marker"; font-size: 19px; margin-right: auto; display: flex; align-items: center; white-space: nowrap; flex-shrink: 0; }
 nav .cta { background: var(--orange); padding: 6px 14px; border-radius: 20px; font-weight: 600; }
 
 header.hero { position: relative; color: #fff; min-height: 78vh; display: flex; align-items: flex-end;
@@ -117,7 +119,7 @@ footer a { color: #ddd; }
 <body>
 
 <nav><div class="wrap">
-  <a class="brand" href="#">New Castle Skate Park</a>
+  <a class="brand" href="#"><img src="img/logo_nav.png" alt="" width="40" height="40" style="vertical-align:middle;margin-right:10px;border-radius:5px">New Castle Skate Park</a>
   <a href="#today">Why now</a>
   <a href="#idea">The idea</a>
   <a href="#how">How it happens</a>
